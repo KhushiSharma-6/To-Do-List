@@ -1,42 +1,559 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow Pro | Ultimate To-Do List</title>
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+<title>TaskFlow Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:
+
+linear-gradient(
+
+135deg,
+
+#eef2ff,
+
+#dbeafe,
+
+#ede9fe
+
+);
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+transition:.4s;
+
+}
+
+body.dark{
+
+background:#0f172a;
+
+color:white;
+
+}
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#6366f1;
+
+border-radius:20px;
+
+}
+
+.sidebar{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:260px;
+
+height:100vh;
+
+background:
+
+rgba(255,255,255,.55);
+
+backdrop-filter:blur(20px);
+
+padding:25px;
+
+box-shadow:
+
+0 10px 30px rgba(0,0,0,.08);
+
+z-index:100;
+
+}
+
+.logo{
+
+font-size:30px;
+
+font-weight:700;
+
+color:#6366f1;
+
+margin-bottom:35px;
+
+}
+
+.logo i{
+
+margin-right:8px;
+
+}
+
+.sidebar ul{
+
+list-style:none;
+
+}
+
+.sidebar li{
+
+padding:14px;
+
+margin-bottom:10px;
+
+border-radius:14px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.sidebar li:hover{
+
+background:#6366f1;
+
+color:white;
+
+transform:translateX(6px);
+
+}
+
+.main{
+
+margin-left:260px;
+
+padding:30px;
+
+}
+
+header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+gap:20px;
+
+}
+
+.search{
+
+background:white;
+
+padding:12px 20px;
+
+border-radius:40px;
+
+display:flex;
+
+align-items:center;
+
+width:350px;
+
+box-shadow:
+
+0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.search input{
+
+border:none;
+
+outline:none;
+
+width:100%;
+
+margin-left:10px;
+
+background:none;
+
+}
+
+.top-buttons{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.top-buttons button{
+
+border:none;
+
+padding:12px 15px;
+
+border-radius:12px;
+
+cursor:pointer;
+
+background:white;
+
+transition:.3s;
+
+}
+
+.top-buttons button:hover{
+
+transform:scale(1.08);
+
+}
+
+.dashboard{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.card{
+
+background:
+
+rgba(255,255,255,.55);
+
+backdrop-filter:blur(20px);
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:
+
+0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card h3{
+
+font-size:15px;
+
+color:#666;
+
+}
+
+.card h1{
+
+margin-top:10px;
+
+font-size:35px;
+
+}
+
+.progress{
+
+margin-top:35px;
+
+background:white;
+
+padding:20px;
+
+border-radius:20px;
+
+box-shadow:
+
+0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.bar{
+
+width:100%;
+
+height:14px;
+
+background:#ddd;
+
+border-radius:20px;
+
+margin-top:12px;
+
+overflow:hidden;
+
+}
+
+.fill{
+
+height:100%;
+
+width:0%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#6366f1,
+
+#8b5cf6
+
+);
+
+transition:.5s;
+
+}
+
+#taskContainer{
+
+margin-top:30px;
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:20px;
+
+}
+
+.task{
+
+background:white;
+
+padding:20px;
+
+border-radius:18px;
+
+box-shadow:
+
+0 10px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.task:hover{
+
+transform:translateY(-5px);
+
+}
+
+.addBtn{
+
+position:fixed;
+
+bottom:30px;
+
+right:30px;
+
+width:70px;
+
+height:70px;
+
+border-radius:50%;
+
+border:none;
+
+background:#6366f1;
+
+color:white;
+
+font-size:28px;
+
+cursor:pointer;
+
+box-shadow:
+
+0 15px 30px rgba(99,102,241,.4);
+
+transition:.3s;
+
+}
+
+.addBtn:hover{
+
+transform:rotate(90deg);
+
+}
+
+.modal{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.5);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:999;
+
+}
+
+.modal-box{
+
+background:white;
+
+width:90%;
+
+max-width:600px;
+
+padding:30px;
+
+border-radius:20px;
+
+}
+
+.modal-box input,
+
+.modal-box textarea,
+
+.modal-box select{
+
+width:100%;
+
+padding:12px;
+
+margin-top:12px;
+
+border-radius:10px;
+
+border:1px solid #ddd;
+
+outline:none;
+
+}
+
+.modal-box button{
+
+margin-top:15px;
+
+padding:12px;
+
+width:100%;
+
+border:none;
+
+background:#6366f1;
+
+color:white;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+@media(max-width:900px){
+
+.sidebar{
+
+left:-260px;
+
+}
+
+.main{
+
+margin-left:0;
+
+}
+
+.search{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.dashboard{
+
+grid-template-columns:1fr;
+
+}
+
+#taskContainer{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
 </head>
+
 <body>
+  <!-- ================= SIDEBAR ================= -->
 
-<!--================== LOADER ==================-->
-
-<div id="loader">
-    <div class="spinner"></div>
-</div>
-
-<!--================== SIDEBAR ==================-->
-
-<aside class="sidebar">
+<div class="sidebar">
 
     <div class="logo">
         <i class="fa-solid fa-list-check"></i>
-        <h2>TaskFlow</h2>
+        TaskFlow
     </div>
 
     <ul>
 
-        <li class="active">
+        <li>
             <i class="fa-solid fa-house"></i>
             Dashboard
+        </li>
+
+        <li>
+            <i class="fa-solid fa-calendar-days"></i>
+            Calendar
         </li>
 
         <li>
@@ -45,23 +562,18 @@
         </li>
 
         <li>
-            <i class="fa-solid fa-calendar"></i>
-            Calendar
-        </li>
-
-        <li>
             <i class="fa-solid fa-star"></i>
             Important
         </li>
 
         <li>
-            <i class="fa-solid fa-clock"></i>
-            Today
+            <i class="fa-solid fa-layer-group"></i>
+            Categories
         </li>
 
         <li>
-            <i class="fa-solid fa-layer-group"></i>
-            Categories
+            <i class="fa-solid fa-chart-line"></i>
+            Statistics
         </li>
 
         <li>
@@ -71,27 +583,27 @@
 
     </ul>
 
-</aside>
+</div>
 
-<!--================== MAIN ==================-->
+<!-- ================= MAIN ================= -->
 
 <div class="main">
 
-<!--================== NAVBAR ==================-->
-
 <header>
 
-<div class="left">
+<div>
 
-<button id="menuBtn">
-<i class="fa-solid fa-bars"></i>
-</button>
+<h1>
+Welcome 👋
+</h1>
 
-<h1>Dashboard</h1>
+<p>
+Manage your daily tasks efficiently
+</p>
 
 </div>
 
-<div class="right">
+<div class="top-buttons">
 
 <div class="search">
 
@@ -99,32 +611,34 @@
 
 <input
 type="text"
-placeholder="Search tasks..."
-id="searchInput">
+id="search"
+placeholder="Search task...">
 
 </div>
 
 <button id="themeBtn">
-<i class="fa-solid fa-moon"></i>
-</button>
 
-<button id="addTaskBtn">
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid fa-moon"></i>
+
 </button>
 
 </div>
 
 </header>
 
-<!--================== DASHBOARD ==================-->
+<!-- ================= DASHBOARD ================= -->
 
-<section class="dashboard">
+<div class="dashboard">
 
 <div class="card">
 
 <h3>Total Tasks</h3>
 
-<h2 id="totalTasks">0</h2>
+<h1 id="totalTask">
+
+0
+
+</h1>
 
 </div>
 
@@ -132,7 +646,11 @@ id="searchInput">
 
 <h3>Completed</h3>
 
-<h2 id="completedTasks">0</h2>
+<h1 id="completedTask">
+
+0
+
+</h1>
 
 </div>
 
@@ -140,1314 +658,569 @@ id="searchInput">
 
 <h3>Pending</h3>
 
-<h2 id="pendingTasks">0</h2>
+<h1 id="pendingTask">
+
+0
+
+</h1>
 
 </div>
 
 <div class="card">
 
-<h3>Productivity</h3>
+<h3>Progress</h3>
 
-<h2 id="productivity">0%</h2>
+<h1 id="progressText">
 
-</div>
+0%
 
-</section>
-
-<!--================== PROGRESS ==================-->
-
-<section class="progress-section">
-
-<div class="progress-title">
-
-<h2>Today's Progress</h2>
-
-<span id="progressPercent">0%</span>
+</h1>
 
 </div>
 
-<div class="progress-bar">
+</div>
 
-<div class="progress-fill"></div>
+<!-- ================= PROGRESS ================= -->
+
+<div class="progress">
+
+<h2>
+
+Today's Progress
+
+</h2>
+
+<div class="bar">
+
+<div
+class="fill"
+id="fill">
 
 </div>
 
-</section>
+</div>
 
-<!--================== FILTER ==================-->
+</div>
 
-<section class="filter-section">
+<!-- ================= FILTERS ================= -->
 
-<select id="filterPriority">
+<br>
 
-<option value="all">All Priorities</option>
+<select id="priorityFilter">
 
-<option value="High">High</option>
+<option value="All">
 
-<option value="Medium">Medium</option>
+All Priorities
 
-<option value="Low">Low</option>
+</option>
+
+<option value="High">
+
+High
+
+</option>
+
+<option value="Medium">
+
+Medium
+
+</option>
+
+<option value="Low">
+
+Low
+
+</option>
 
 </select>
 
-<select id="filterCategory">
+<select id="categoryFilter">
 
-<option value="all">All Categories</option>
+<option value="All">
 
-<option>Study</option>
+All Categories
 
-<option>Work</option>
+</option>
 
-<option>Personal</option>
+<option value="Study">
 
-<option>Shopping</option>
+Study
 
-<option>Fitness</option>
+</option>
+
+<option value="Work">
+
+Work
+
+</option>
+
+<option value="Personal">
+
+Personal
+
+</option>
+
+<option value="Shopping">
+
+Shopping
+
+</option>
 
 </select>
 
-<select id="sortTasks">
+<!-- ================= TASK CONTAINER ================= -->
 
-<option value="newest">Newest</option>
-
-<option value="oldest">Oldest</option>
-
-<option value="priority">Priority</option>
-
-<option value="date">Due Date</option>
-
-</select>
-
-</section>
-
-<!--================== TASK LIST ==================-->
-
-<section id="taskContainer">
-
-<!-- Tasks generated by JavaScript -->
-
-</section>
+<div id="taskContainer">
 
 </div>
 
-<!--================== FLOAT BUTTON ==================-->
+<!-- ================= FLOAT BUTTON ================= -->
 
-<button class="floating-btn">
+<button
+class="addBtn"
+id="openModal">
 
-<i class="fa-solid fa-plus"></i>
++
 
 </button>
 
-<!--================== ADD TASK MODAL ==================-->
+<!-- ================= MODAL ================= -->
 
-<div class="modal" id="taskModal">
+<div
+class="modal"
+id="modal">
 
-<div class="modal-content">
+<div class="modal-box">
 
-<span class="close">&times;</span>
+<h2>
 
-<h2>Create New Task</h2>
+Create New Task
 
-<form id="taskForm">
+</h2>
 
 <input
 type="text"
-id="taskTitle"
-placeholder="Task Title"
-required>
+id="title"
+placeholder="Task Title">
 
 <textarea
-id="taskDescription"
+id="description"
 placeholder="Description">
-</textarea>
 
-<div class="grid">
+</textarea>
 
 <input
 type="date"
-id="taskDate">
+id="date">
 
-<input
-type="time"
-id="taskTime">
+<select
+id="priority">
 
-</div>
+<option>
 
-<select id="taskPriority">
+High
 
-<option>High</option>
+</option>
 
-<option>Medium</option>
+<option>
 
-<option>Low</option>
+Medium
 
-</select>
+</option>
 
-<select id="taskCategory">
+<option>
 
-<option>Study</option>
+Low
 
-<option>Work</option>
-
-<option>Personal</option>
-
-<option>Shopping</option>
-
-<option>Fitness</option>
+</option>
 
 </select>
 
-<input
-type="text"
-id="taskTags"
-placeholder="Tags (comma separated)">
+<select
+id="category">
 
-<h3>Subtasks</h3>
+<option>
 
-<div id="subtaskContainer">
+Study
 
-<input
-type="text"
-placeholder="Subtask">
+</option>
 
-</div>
+<option>
+
+Work
+
+</option>
+
+<option>
+
+Personal
+
+</option>
+
+<option>
+
+Shopping
+
+</option>
+
+</select>
 
 <button
-type="button"
-id="addSubtask">
-
-+ Add Subtask
-
-</button>
-
-<button
-type="submit">
+id="saveTask">
 
 Save Task
 
 </button>
 
-</form>
+<button
+id="closeModal">
 
-</div>
-
-</div>
-
-<!--================== CALENDAR ==================-->
-
-<section id="calendarSection">
-
-<h2>Calendar</h2>
-
-<div id="calendar">
-
-<!-- Calendar JS -->
-
-</div>
-
-</section>
-
-<!--================== EXPORT ==================-->
-
-<section class="export-section">
-
-<button id="pdfBtn">
-
-<i class="fa-solid fa-file-pdf"></i>
-
-Export PDF
+Close
 
 </button>
 
-<button id="csvBtn">
+</div>
 
-<i class="fa-solid fa-file-csv"></i>
+</div>
 
-Export CSV
+<!-- ================= FOOTER ================= -->
 
-</button>
+<br><br>
 
-</section>
-
-<!--================== CONFETTI ==================-->
-
-<canvas id="confetti"></canvas>
-
-<!--================== FOOTER ==================-->
-
-<footer>
-
-<p>
+<footer
+style="text-align:center;padding:20px;color:gray;">
 
 Made with ❤️ by Khushi
 
-</p>
-
 </footer>
+<!-- ================= JAVASCRIPT ================= -->
 
-<!--================== LIBRARIES ==================-->
-
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-<!--================== JS ==================-->
-
-<script src="script.js"></script>
-
-</body>
-</html>
-
-```css
-/* ==========================
-   GOOGLE FONT RESET
-========================== */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:linear-gradient(135deg,#eef2ff,#dbeafe,#ede9fe);
-    color:#222;
-    min-height:100vh;
-    display:flex;
-    overflow-x:hidden;
-}
-
-/* ==========================
-   SCROLLBAR
-========================== */
-
-::-webkit-scrollbar{
-    width:8px;
-}
-
-::-webkit-scrollbar-track{
-    background:#f1f1f1;
-}
-
-::-webkit-scrollbar-thumb{
-    background:#7c3aed;
-    border-radius:20px;
-}
-
-/* ==========================
-   LOADER
-========================== */
-
-#loader{
-    position:fixed;
-    inset:0;
-    background:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:9999;
-}
-
-.spinner{
-    width:70px;
-    height:70px;
-    border:8px solid #ddd;
-    border-top:8px solid #6366f1;
-    border-radius:50%;
-    animation:spin 1s linear infinite;
-}
-
-@keyframes spin{
-    to{
-        transform:rotate(360deg);
-    }
-}
-
-/* ==========================
-   SIDEBAR
-========================== */
-
-.sidebar{
-    width:260px;
-    background:rgba(255,255,255,.35);
-    backdrop-filter:blur(20px);
-    border-right:1px solid rgba(255,255,255,.4);
-    min-height:100vh;
-    padding:25px;
-    position:fixed;
-    left:0;
-    top:0;
-}
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:40px;
-}
-
-.logo i{
-    font-size:32px;
-    color:#6366f1;
-}
-
-.logo h2{
-    font-size:28px;
-}
-
-.sidebar ul{
-    list-style:none;
-}
-
-.sidebar li{
-    padding:14px;
-    border-radius:14px;
-    margin-bottom:10px;
-    cursor:pointer;
-    transition:.3s;
-    display:flex;
-    gap:12px;
-    align-items:center;
-}
-
-.sidebar li:hover,
-.sidebar .active{
-    background:#6366f1;
-    color:white;
-    transform:translateX(5px);
-}
-
-/* ==========================
-   MAIN
-========================== */
-
-.main{
-    margin-left:260px;
-    flex:1;
-    padding:30px;
-}
-
-/* ==========================
-   HEADER
-========================== */
-
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
-    margin-bottom:30px;
-}
-
-.left{
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.right{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-#menuBtn,
-#themeBtn,
-#addTaskBtn{
-    border:none;
-    cursor:pointer;
-    padding:12px;
-    border-radius:12px;
-    background:white;
-    font-size:18px;
-    transition:.3s;
-}
-
-#menuBtn:hover,
-#themeBtn:hover,
-#addTaskBtn:hover{
-    transform:scale(1.08);
-}
-
-/* ==========================
-   SEARCH
-========================== */
-
-.search{
-    background:white;
-    padding:12px 18px;
-    border-radius:30px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    width:320px;
-}
-
-.search input{
-    border:none;
-    outline:none;
-    background:transparent;
-    width:100%;
-}
-
-/* ==========================
-   DASHBOARD
-========================== */
-
-.dashboard{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-    margin-bottom:30px;
-}
-
-.card{
-    background:rgba(255,255,255,.5);
-    backdrop-filter:blur(20px);
-    padding:25px;
-    border-radius:22px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.card:hover{
-    transform:translateY(-8px);
-}
-
-.card h3{
-    color:#666;
-    font-size:15px;
-}
-
-.card h2{
-    margin-top:12px;
-    font-size:34px;
-}
-
-/* ==========================
-   PROGRESS
-========================== */
-
-.progress-section{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    margin-bottom:25px;
-}
-
-.progress-title{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:12px;
-}
-
-.progress-bar{
-    width:100%;
-    height:15px;
-    background:#ddd;
-    border-radius:30px;
-    overflow:hidden;
-}
-
-.progress-fill{
-    width:35%;
-    height:100%;
-    background:linear-gradient(90deg,#6366f1,#8b5cf6);
-    border-radius:30px;
-    transition:.4s;
-}
-
-/* ==========================
-   FILTERS
-========================== */
-
-.filter-section{
-    display:flex;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-bottom:30px;
-}
-
-.filter-section select{
-    padding:12px 16px;
-    border:none;
-    border-radius:12px;
-    background:white;
-    cursor:pointer;
-}
-
-/* ==========================
-   TASK CONTAINER
-========================== */
-
-#taskContainer{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:20px;
-}
-
-/* Sample Task Card */
-
-.task-card{
-    background:white;
-    padding:22px;
-    border-radius:20px;
-    box-shadow:0 8px 18px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.task-card:hover{
-    transform:translateY(-5px);
-}
-
-.task-title{
-    font-size:22px;
-    font-weight:600;
-}
-
-.task-info{
-    margin-top:12px;
-    color:#666;
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-}
-
-.priority-high{
-    color:#ef4444;
-    font-weight:600;
-}
-
-.priority-medium{
-    color:#f59e0b;
-    font-weight:600;
-}
-
-.priority-low{
-    color:#22c55e;
-    font-weight:600;
-}
-
-/* ==========================
-   FLOAT BUTTON
-========================== */
-
-.floating-btn{
-    position:fixed;
-    bottom:30px;
-    right:30px;
-    width:65px;
-    height:65px;
-    border-radius:50%;
-    border:none;
-    background:#6366f1;
-    color:white;
-    font-size:24px;
-    cursor:pointer;
-    box-shadow:0 15px 30px rgba(99,102,241,.4);
-    transition:.3s;
-    z-index:100;
-}
-
-.floating-btn:hover{
-    transform:scale(1.1) rotate(90deg);
-}
-
-/* ==========================
-   MODAL
-========================== */
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.45);
-    justify-content:center;
-    align-items:center;
-    z-index:999;
-}
-
-.modal-content{
-    width:90%;
-    max-width:620px;
-    background:white;
-    border-radius:22px;
-    padding:30px;
-    animation:popup .35s ease;
-}
-
-@keyframes popup{
-    from{
-        opacity:0;
-        transform:translateY(30px) scale(.95);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0) scale(1);
-    }
-}
-
-.close{
-    float:right;
-    font-size:28px;
-    cursor:pointer;
-}
-
-.modal input,
-.modal textarea,
-.modal select{
-    width:100%;
-    margin-top:15px;
-    padding:14px;
-    border-radius:12px;
-    border:1px solid #ddd;
-    outline:none;
-}
-
-.modal textarea{
-    resize:vertical;
-    min-height:100px;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-
-.modal button{
-    margin-top:18px;
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    background:#6366f1;
-    color:white;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.modal button:hover{
-    transform:translateY(-2px);
-}
-
-/* ==========================
-   CALENDAR
-========================== */
-
-#calendarSection{
-    margin-top:40px;
-    background:white;
-    border-radius:20px;
-    padding:25px;
-}
-
-#calendar{
-    margin-top:20px;
-    min-height:250px;
-}
-
-/* ==========================
-   EXPORT
-========================== */
-
-.export-section{
-    margin-top:30px;
-    display:flex;
-    gap:15px;
-    flex-wrap:wrap;
-}
-
-.export-section button{
-    padding:14px 22px;
-    border:none;
-    border-radius:12px;
-    background:#111827;
-    color:white;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.export-section button:hover{
-    transform:translateY(-3px);
-}
-
-/* ==========================
-   CONFETTI
-========================== */
-
-#confetti{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-}
-
-/* ==========================
-   FOOTER
-========================== */
-
-footer{
-    margin-top:50px;
-    text-align:center;
-    color:#666;
-    padding:25px;
-}
-
-/* ==========================
-   DARK MODE
-========================== */
-
-body.dark{
-    background:#0f172a;
-    color:white;
-}
-
-body.dark .sidebar,
-body.dark .card,
-body.dark .progress-section,
-body.dark .modal-content,
-body.dark .task-card,
-body.dark #calendarSection,
-body.dark .search,
-body.dark .filter-section select{
-    background:#1e293b;
-    color:white;
-}
-
-body.dark input,
-body.dark textarea,
-body.dark select{
-    background:#334155;
-    color:white;
-    border:1px solid #475569;
-}
-
-/* ==========================
-   RESPONSIVE
-========================== */
-
-@media(max-width:992px){
-
-.sidebar{
-    left:-270px;
-}
-
-.main{
-    margin-left:0;
-}
-
-.search{
-    width:100%;
-}
-
-}
-
-@media(max-width:768px){
-
-.dashboard{
-    grid-template-columns:1fr;
-}
-
-.grid{
-    grid-template-columns:1fr;
-}
-
-header{
-    flex-direction:column;
-    align-items:stretch;
-}
-
-.right{
-    flex-wrap:wrap;
-}
-
-.search{
-    width:100%;
-}
-
-#taskContainer{
-    grid-template-columns:1fr;
-}
-
-.floating-btn{
-    width:58px;
-    height:58px;
-    font-size:22px;
-}
-
-}
-
-@media(max-width:480px){
-
-.main{
-    padding:15px;
-}
-
-.logo h2{
-    font-size:22px;
-}
-
-.card h2{
-    font-size:28px;
-}
-
-.modal-content{
-    padding:20px;
-}
-
-}
-```
-
-```javascript
-// ===============================
-// TaskFlow Pro
-// script.js
-// ===============================
-
-// ---------- Elements ----------
-
-const taskContainer = document.getElementById("taskContainer");
-const taskForm = document.getElementById("taskForm");
-const taskModal = document.getElementById("taskModal");
-const addTaskBtn = document.getElementById("addTaskBtn");
-const floatingBtn = document.querySelector(".floating-btn");
-const closeBtn = document.querySelector(".close");
-
-const searchInput = document.getElementById("searchInput");
-
-const totalTasks = document.getElementById("totalTasks");
-const completedTasks = document.getElementById("completedTasks");
-const pendingTasks = document.getElementById("pendingTasks");
-const productivity = document.getElementById("productivity");
-
-const progressFill = document.querySelector(".progress-fill");
-const progressPercent = document.getElementById("progressPercent");
-
-const themeBtn = document.getElementById("themeBtn");
+<script>
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-// ===============================
-// Loader
-// ===============================
+const taskContainer = document.getElementById("taskContainer");
 
-window.addEventListener("load", () => {
-    const loader = document.getElementById("loader");
+const totalTask = document.getElementById("totalTask");
 
-    setTimeout(() => {
-        loader.style.display = "none";
-    }, 800);
+const completedTask = document.getElementById("completedTask");
 
-    renderTasks();
-});
+const pendingTask = document.getElementById("pendingTask");
 
-// ===============================
-// Modal
-// ===============================
+const progressText = document.getElementById("progressText");
 
-function openModal() {
-    taskModal.style.display = "flex";
+const fill = document.getElementById("fill");
+
+const modal = document.getElementById("modal");
+
+const openModal = document.getElementById("openModal");
+
+const closeModal = document.getElementById("closeModal");
+
+const saveTask = document.getElementById("saveTask");
+
+const search = document.getElementById("search");
+
+const themeBtn = document.getElementById("themeBtn");
+
+openModal.onclick = () => {
+
+modal.style.display="flex";
+
 }
 
-function closeModal() {
-    taskModal.style.display = "none";
+closeModal.onclick = () =>{
+
+modal.style.display="none";
+
 }
 
-addTaskBtn.addEventListener("click", openModal);
+window.onclick=(e)=>{
 
-floatingBtn.addEventListener("click", openModal);
+if(e.target==modal){
 
-closeBtn.addEventListener("click", closeModal);
+modal.style.display="none";
 
-window.onclick = function (e) {
-    if (e.target === taskModal) {
-        closeModal();
-    }
-};
-
-// ===============================
-// Save LocalStorage
-// ===============================
-
-function saveTasks() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// ===============================
-// Dashboard
-// ===============================
-
-function updateDashboard() {
-
-    const total = tasks.length;
-
-    const completed = tasks.filter(
-        task => task.completed
-    ).length;
-
-    const pending = total - completed;
-
-    const percent =
-        total === 0
-            ? 0
-            : Math.round((completed / total) * 100);
-
-    totalTasks.textContent = total;
-
-    completedTasks.textContent = completed;
-
-    pendingTasks.textContent = pending;
-
-    productivity.textContent = percent + "%";
-
-    progressPercent.textContent = percent + "%";
-
-    progressFill.style.width = percent + "%";
 }
 
-// ===============================
-// Render Tasks
-// ===============================
+saveTask.onclick=()=>{
 
-function renderTasks(list = tasks) {
+const title=document.getElementById("title").value;
 
-    taskContainer.innerHTML = "";
+const description=document.getElementById("description").value;
 
-    list.forEach((task, index) => {
+const date=document.getElementById("date").value;
 
-        const card = document.createElement("div");
+const priority=document.getElementById("priority").value;
 
-        card.className = "task-card";
+const category=document.getElementById("category").value;
 
-        card.innerHTML = `
+if(title==""){
 
-        <h2 class="task-title">
-        ${task.completed ? "✅" : "⬜"} ${task.title}
-        </h2>
+alert("Please enter task title");
 
-        <div class="task-info">
+return;
 
-        <p>${task.description}</p>
-
-        <p>📅 ${task.date || "-"}</p>
-
-        <p>⏰ ${task.time || "-"}</p>
-
-        <p class="priority-${task.priority.toLowerCase()}">
-        ${task.priority}
-        </p>
-
-        <p>🏷 ${task.category}</p>
-
-        </div>
-
-        <br>
-
-        <button onclick="toggleTask(${index})">
-        ${
-            task.completed
-            ? "Undo"
-            : "Complete"
-        }
-        </button>
-
-        <button onclick="deleteTask(${index})">
-        Delete
-        </button>
-
-        `;
-
-        taskContainer.appendChild(card);
-
-    });
-
-    updateDashboard();
-
-    saveTasks();
 }
 
-// ===============================
-// Add Task
-// ===============================
+tasks.push({
 
-taskForm.addEventListener("submit", function (e) {
+title,
 
-    e.preventDefault();
+description,
 
-    const title =
-        document.getElementById("taskTitle").value;
+date,
 
-    const description =
-        document.getElementById("taskDescription").value;
+priority,
 
-    const date =
-        document.getElementById("taskDate").value;
+category,
 
-    const time =
-        document.getElementById("taskTime").value;
-
-    const priority =
-        document.getElementById("taskPriority").value;
-
-    const category =
-        document.getElementById("taskCategory").value;
-
-    const tags =
-        document.getElementById("taskTags").value;
-
-    tasks.push({
-
-        title,
-
-        description,
-
-        date,
-
-        time,
-
-        priority,
-
-        category,
-
-        tags,
-
-        completed: false
-
-    });
-
-    saveTasks();
-
-    renderTasks();
-
-    taskForm.reset();
-
-    closeModal();
+completed:false
 
 });
 
-// ===============================
-// Delete
-// ===============================
+localStorage.setItem(
 
-function deleteTask(index) {
+"tasks",
 
-    if (confirm("Delete this task?")) {
+JSON.stringify(tasks)
 
-        tasks.splice(index, 1);
+);
 
-        renderTasks();
+document.getElementById("title").value="";
 
-    }
+document.getElementById("description").value="";
 
-}
+document.getElementById("date").value="";
 
-// ===============================
-// Complete
-// ===============================
+renderTasks();
 
-function toggleTask(index) {
-
-    tasks[index].completed =
-        !tasks[index].completed;
-
-    renderTasks();
-
-    if (tasks[index].completed) {
-
-        launchConfetti();
-
-    }
+modal.style.display="none";
 
 }
 
-// ===============================
-// Search
-// ===============================
+function renderTasks(){
 
-searchInput.addEventListener("keyup", () => {
+taskContainer.innerHTML="";
 
-    const value =
-        searchInput.value.toLowerCase();
+let completed=0;
 
-    const filtered =
-        tasks.filter(task =>
+tasks.forEach((task,index)=>{
 
-            task.title
-            .toLowerCase()
-            .includes(value)
+if(task.completed){
 
-            ||
-
-            task.category
-            .toLowerCase()
-            .includes(value)
-
-        );
-
-    renderTasks(filtered);
-
-});
-
-// ===============================
-// Theme
-// ===============================
-
-if(localStorage.getItem("theme")==="dark"){
-
-    document.body.classList.add("dark");
+completed++;
 
 }
 
-themeBtn.addEventListener("click",()=>{
+const div=document.createElement("div");
 
-    document.body.classList.toggle("dark");
+div.className="task";
 
-    if(document.body.classList.contains("dark")){
+div.innerHTML=`
 
-        localStorage.setItem("theme","dark");
+<h2>${task.completed?"✅":"📌"} ${task.title}</h2>
 
-    }
+<br>
 
-    else{
+<p>${task.description}</p>
 
-        localStorage.setItem("theme","light");
+<br>
 
-    }
+<p>
 
-});
+📅 ${task.date}
 
-// ===============================
-// CSV Export
-// ===============================
+</p>
 
-const csvBtn =
-document.getElementById("csvBtn");
+<br>
 
-csvBtn.addEventListener("click",()=>{
+<p>
 
-    let csv =
-    "Title,Description,Date,Time,Priority,Category,Completed\n";
+🚨 ${task.priority}
 
-    tasks.forEach(task=>{
+</p>
 
-        csv+=`"${task.title}","${task.description}","${task.date}","${task.time}","${task.priority}","${task.category}","${task.completed}"\n`;
+<br>
 
-    });
+<p>
 
-    const blob =
-    new Blob([csv],{
-        type:"text/csv"
-    });
+🏷 ${task.category}
 
-    const url =
-    URL.createObjectURL(blob);
+</p>
 
-    const a =
-    document.createElement("a");
+<br>
 
-    a.href=url;
+<button onclick="completeTask(${index})">
 
-    a.download="tasks.csv";
+${task.completed?"Undo":"Complete"}
 
-    a.click();
+</button>
 
-});
+<button onclick="editTask(${index})">
 
-// ===============================
-// PDF Export
-// ===============================
+Edit
 
-const pdfBtn =
-document.getElementById("pdfBtn");
+</button>
 
-pdfBtn.addEventListener("click",()=>{
+<button onclick="deleteTask(${index})">
 
-    if(window.jspdf){
+Delete
 
-        const {jsPDF}=window.jspdf;
+</button>
 
-        const doc=
-        new jsPDF();
+`;
 
-        doc.text("TaskFlow Pro",20,20);
-
-        let y=40;
-
-        tasks.forEach((task,i)=>{
-
-            doc.text(
-
-            `${i+1}. ${task.title} (${task.priority})`,
-
-            20,
-
-            y
-
-            );
-
-            y+=10;
-
-        });
-
-        doc.save("tasks.pdf");
-
-    }
+taskContainer.appendChild(div);
 
 });
 
-// ===============================
-// Confetti
-// ===============================
+totalTask.innerHTML=tasks.length;
 
-function launchConfetti(){
+completedTask.innerHTML=completed;
 
-    if(typeof confetti==="function"){
+pendingTask.innerHTML=tasks.length-completed;
 
-        confetti({
+let percent=0;
 
-            particleCount:150,
+if(tasks.length>0){
 
-            spread:90,
+percent=Math.round(
 
-            origin:{y:0.6}
+(completed/tasks.length)*100
 
-        });
-
-    }
+);
 
 }
 
-// ===============================
-// Keyboard Shortcuts
-// ===============================
+progressText.innerHTML=percent+"%";
+
+fill.style.width=percent+"%";
+
+localStorage.setItem(
+
+"tasks",
+
+JSON.stringify(tasks)
+
+);
+
+}
+
+function deleteTask(i){
+
+if(confirm("Delete task?")){
+
+tasks.splice(i,1);
+
+renderTasks();
+
+}
+
+}
+
+function completeTask(i){
+
+tasks[i].completed=!tasks[i].completed;
+
+renderTasks();
+
+}
+
+function editTask(i){
+
+let newTitle=prompt(
+
+"Edit Task",
+
+tasks[i].title
+
+);
+
+if(newTitle){
+
+tasks[i].title=newTitle;
+
+renderTasks();
+
+}
+
+}
+
+search.addEventListener("keyup",()=>{
+
+const value=search.value.toLowerCase();
+
+const cards=document.querySelectorAll(".task");
+
+cards.forEach(card=>{
+
+if(
+
+card.innerText.toLowerCase().includes(value)
+
+){
+
+card.style.display="block";
+
+}
+
+else{
+
+card.style.display="none";
+
+}
+
+});
+
+});
+
+themeBtn.onclick=()=>{
+
+document.body.classList.toggle("dark");
+
+localStorage.setItem(
+
+"theme",
+
+document.body.classList.contains("dark")
+
+);
+
+}
+
+if(
+
+localStorage.getItem("theme")=="true"
+
+){
+
+document.body.classList.add("dark");
+
+}
 
 document.addEventListener("keydown",(e)=>{
 
-    if(e.key==="n" || e.key==="N"){
+if(e.key=="n"){
 
-        openModal();
+modal.style.display="flex";
 
-    }
+}
 
-    if(e.key==="Escape"){
+if(e.key=="Escape"){
 
-        closeModal();
+modal.style.display="none";
 
-    }
+}
 
 });
 
-// ===============================
-// Initial Render
-// ===============================
-
 renderTasks();
-```
+
+</script>
+
+</body>
+
+</html>
